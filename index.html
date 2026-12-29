@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f3">
+<title>Bakery App - Features List</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#fbf8f3;--ink:#211c18;--soft:#4a4139;--muted:#7a7065;--rule:#e4dbcd;--accent:#9d3b2b;--card:#fffdfa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:700px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:11px;padding-bottom:10px}
+.topbar .t{font:400 15px/1 Georgia,"Times New Roman",serif;color:var(--soft)}
+.topbar .n{font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--accent)}
+.topbar .n span{color:var(--muted);font-weight:400}
+.track{height:2px;background:var(--rule)}
+.track i{display:block;height:2px;width:0;background:var(--accent);transition:width .15s ease}
+header{padding:34px 0 26px}
+.kicker{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 34px/1.12 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.015em}
+.sub{font:400 19px/1.4 Georgia,"Times New Roman",serif;color:var(--soft);margin:0 0 20px}
+.intro{margin:0;color:var(--soft)}
+.intro p{margin:0 0 12px}
+.intro p:last-child{margin-bottom:0}
+section{padding:30px 0 4px;border-top:1px solid var(--rule)}
+h2{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font:400 21px/1.32 Georgia,"Times New Roman",serif;margin:0}
+h2 .c{font:400 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+h2 .c b{color:var(--accent);font-weight:600}
+.rows{margin:8px 0 0}
+.row{padding:15px 2px;border-top:1px solid var(--rule)}
+.row:first-child{border-top:0}
+.head{display:flex;gap:15px;align-items:flex-start;cursor:pointer;min-height:44px}
+.head input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.box{flex:0 0 24px;width:24px;height:24px;border:1.5px solid #bcb0a0;border-radius:2px;background:var(--card);margin-top:1px;position:relative}
+.head input:checked+.box{background:var(--accent);border-color:var(--accent)}
+.head input:checked+.box:after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.head input:focus-visible+.box{outline:2px solid var(--accent);outline-offset:3px}
+.txt{flex:1;min-width:0}
+.ft{display:block;font-weight:600;line-height:1.35}
+.fd{display:block;color:var(--soft);margin-top:3px}
+.fn{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.note{display:block;width:calc(100% - 39px);margin:9px 0 1px 39px;padding:8px 10px;border:1px solid transparent;background:#f6f2ea;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.4;border-radius:2px;-webkit-appearance:none;appearance:none}
+.note::placeholder{color:#a89d8f}
+.note:focus{outline:0;background:#fffdf9;border-color:var(--accent)}
+.note.has{color:var(--soft)}
+ul.notes{list-style:none;margin:10px 0 0;padding:0}
+ul.notes li{padding:14px 2px;border-top:1px solid var(--rule);color:var(--soft)}
+ul.notes li:first-child{border-top:0;color:var(--muted);padding-top:4px}
+ul.notes .nn{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.summary{margin-top:36px;padding:26px 0 0;border-top:2px solid var(--ink)}
+.summary h2{font-size:23px}
+.sum-count{font:400 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.sum-empty{color:var(--muted);margin:12px 0 0}
+.sum-group{margin:20px 0 0}
+.sum-group h3{font-family:inherit;font-size:15px;font-weight:600;line-height:1.4;margin:0 0 6px;letter-spacing:.01em}
+.sum-group ul{list-style:none;margin:0;padding:0}
+.sum-group li{position:relative;padding:5px 0 5px 17px;color:var(--soft)}
+.sum-group li:before{content:"";position:absolute;left:1px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sum-group .sn{display:block;color:var(--muted);font-size:15px;margin-top:1px}
+button.copy{display:block;width:100%;margin:28px 0 0;padding:17px 20px;border:0;border-radius:2px;background:var(--accent);color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;cursor:pointer}
+button.copy[disabled]{opacity:.4;cursor:default}
+button.copy:active:not([disabled]){background:#883324}
+.hint{margin:10px 0 0;text-align:center;color:var(--muted);font-size:15px}
+.status{margin:8px 0 0;text-align:center;color:var(--muted);font-size:14px;min-height:1.3em}
+.sr{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+footer{margin:46px 0 0;padding:22px 0 44px;border-top:1px solid var(--rule);display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:var(--muted);font-size:15px}
+footer button{background:none;border:0;padding:6px 0;color:var(--muted);font-family:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="t">Chuni hui features</span>
+    <span class="n" id="total">0 <span>/ 54</span></span>
+  </div>
+  <div class="track"><i id="fill"></i></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">Bakery app aur website</p>
+    <h1>Bakery App - Features List</h1>
+    <p class="sub">App aur website, dono ke features ki list. Jo chahiye tick karein.</p>
+    <div class="intro">
+      <p>Namaste! Ye list hamare bakery app aur website ke saare features ki hai. Jo feature aapko chahiye, uske aage wale box pe click kar dein, tick ho jayega. Jo nahi chahiye, usko chhod dein, koi problem nahi. Chhota note batata hai ki cheez basic hai ya extra kharcha wali. Poori list padhne me 10-15 minute lagenge.</p>
+      <p>Har feature ke neeche chhoti jagah hai - wahan apna note likh sakte hain, jaise "ye chahiye par baad me" ya "isme kitna kharcha". Ye link sabke saath ek hi hai: aap tick karein ya note likhein, doosre device pe turant dikh jata hai.</p>
+      <p>Ho jaye to sabse neeche <strong>Copy karein</strong> dabayein aur WhatsApp pe paste karke bhej dein.</p>
+    </div>
+  </header>
+
+<section data-title="1. Customer ko app me kya dikhega">
+<h2><span>1. Customer ko app me kya dikhega</span><span class="c"></span></h2>
+<div class="rows">
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-1" id="c-1-1"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Menu with photos</span><span class="fd">har cake ki 2-3 saaf photos, naam aur price ke saath.</span><span class="fn">(basic, sabme hota hai)</span></span></label>
+<input class="note" type="text" data-id="1-1" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Menu with photos - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-2" id="c-1-2"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Categories</span><span class="fd">Birthday, Anniversary, Wedding, Cupcakes, Photo cake alag-alag sections me, taaki customer jaldi dhoondh le.</span></span></label>
+<input class="note" type="text" data-id="1-2" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Categories - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-3" id="c-1-3"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Cake customisation</span><span class="fd">customer khud weight (500g, 1kg, 2kg), flavour (chocolate, black forest, butterscotch) aur eggless choose kare.</span><span class="fn">(eggless bahut log poochhte hain)</span></span></label>
+<input class="note" type="text" data-id="1-3" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Cake customisation - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-4" id="c-1-4"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Message on cake</span><span class="fd">order karte waqt customer likhega ki cake pe kya likhna hai.</span><span class="fn">(basic)</span></span></label>
+<input class="note" type="text" data-id="1-4" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Message on cake - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-5" id="c-1-5"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Photo cake</span><span class="fd">customer apni photo bheje aur cake pe print ho.</span><span class="fn">(photo printing ka thoda extra kharcha)</span></span></label>
+<input class="note" type="text" data-id="1-5" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Photo cake - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-6" id="c-1-6"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Occasion ke liye advance order</span><span class="fd">birthday, anniversary ke liye 2-3 din pehle se order de sake.</span><span class="fn">(planning aasan ho jati hai)</span></span></label>
+<input class="note" type="text" data-id="1-6" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Occasion ke liye advance order - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-7" id="c-1-7"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Cake ki detail page</span><span class="fd">photo, price, kya cheezein hain, kitne din tak khatam nahi hota, kitne din pehle order chahiye.</span></span></label>
+<input class="note" type="text" data-id="1-7" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Cake ki detail page - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-8" id="c-1-8"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Search</span><span class="fd">customer cake ka naam likh kar dhoondh sake.</span><span class="fn">(basic)</span></span></label>
+<input class="note" type="text" data-id="1-8" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Search - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="1-9" id="c-1-9"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Dukaan ki jaankari</span><span class="fd">address, khulne ka time, phone number, Google Map pe location.</span><span class="fn">(basic)</span></span></label>
+<input class="note" type="text" data-id="1-9" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Dukaan ki jaankari - note">
+</div>
+</div>
+</section>
+<section data-title="2. Order aur payment">
+<h2><span>2. Order aur payment</span><span class="c"></span></h2>
+<div class="rows">
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-1" id="c-2-1"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Cart</span><span class="fd">customer ek saath kai items order kar sake.</span></span></label>
+<input class="note" type="text" data-id="2-1" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Cart - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-2" id="c-2-2"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Delivery ya pickup</span><span class="fd">order karte waqt customer choose kare ki ghar chahiye ya dukaan se le lega.</span></span></label>
+<input class="note" type="text" data-id="2-2" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Delivery ya pickup - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-3" id="c-2-3"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Delivery slot</span><span class="fd">customer din aur time choose kare, jaise 4 se 6 baje.</span><span class="fn">(cake ke liye ye zaroori hai)</span></span></label>
+<input class="note" type="text" data-id="2-3" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Delivery slot - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-4" id="c-2-4"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Pincode check</span><span class="fd">customer apna pincode daale aur pata chale ki delivery wahan hoti hai ya nahi.</span><span class="fn">(galat order kam ho jate hain)</span></span></label>
+<input class="note" type="text" data-id="2-4" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Pincode check - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-5" id="c-2-5"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Online payment</span><span class="fd">UPI, card, netbanking.</span><span class="fn">(payment company 2% ke aas-paas charge katti hai)</span></span></label>
+<input class="note" type="text" data-id="2-5" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Online payment - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-6" id="c-2-6"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Cash on delivery</span><span class="fd">delivery ke time cash.</span><span class="fn">(kai customer ko yahi chahiye, par thoda risk rehta hai)</span></span></label>
+<input class="note" type="text" data-id="2-6" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Cash on delivery - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-7" id="c-2-7"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Advance payment</span><span class="fd">custom ya photo cake pe pehle paisa le lein.</span><span class="fn">(order cancel hone ka nuksaan kam)</span></span></label>
+<input class="note" type="text" data-id="2-7" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Advance payment - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-8" id="c-2-8"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Order confirmation</span><span class="fd">order karte hi customer ko WhatsApp pe confirmation.</span><span class="fn">(basic)</span></span></label>
+<input class="note" type="text" data-id="2-8" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Order confirmation - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-9" id="c-2-9"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Order tracking</span><span class="fd">customer ko dikhe ki order mila, baking me hai, ready hai, ya raste me hai.</span><span class="fn">(customer ko phone karne ki zarurat nahi)</span></span></label>
+<input class="note" type="text" data-id="2-9" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Order tracking - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-10" id="c-2-10"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Order cancel ya date change</span><span class="fd">customer khud kar sake, aapke rule ke hisaab se.</span></span></label>
+<input class="note" type="text" data-id="2-10" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Order cancel ya date change - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="2-11" id="c-2-11"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Bill aur GST invoice</span><span class="fd">app se hi bill ban jaye.</span><span class="fn">(GST number hai tabhi zaroori)</span></span></label>
+<input class="note" type="text" data-id="2-11" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Bill aur GST invoice - note">
+</div>
+</div>
+</section>
+<section data-title="3. Delivery aur pickup">
+<h2><span>3. Delivery aur pickup</span><span class="c"></span></h2>
+<div class="rows">
+<div class="row">
+<label class="head"><input type="checkbox" data-id="3-1" id="c-3-1"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Apni delivery</span><span class="fd">aapka staff khud cake pahunchaye.</span><span class="fn">(petrol aur gaadi ka kharcha)</span></span></label>
+<input class="note" type="text" data-id="3-1" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Apni delivery - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="3-2" id="c-3-2"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Delivery partner</span><span class="fd">Porter jaisi company se bhejein.</span><span class="fn">(har order pe charge)</span></span></label>
+<input class="note" type="text" data-id="3-2" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Delivery partner - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="3-3" id="c-3-3"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Dukaan se pickup</span><span class="fd">customer khud aakar le jaye.</span><span class="fn">(sabse sasta)</span></span></label>
+<input class="note" type="text" data-id="3-3" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Dukaan se pickup - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="3-4" id="c-3-4"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Delivery charge</span><span class="fd">doori ke hisaab se charge lage.</span></span></label>
+<input class="note" type="text" data-id="3-4" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Delivery charge - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="3-5" id="c-3-5"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Free delivery</span><span class="fd">kuch amount se upar delivery free.</span><span class="fn">(bada order karne ke liye)</span></span></label>
+<input class="note" type="text" data-id="3-5" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Free delivery - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="3-6" id="c-3-6"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Din me kitne orders</span><span class="fd">har slot me limit, taaki kitchen pe load na aaye.</span></span></label>
+<input class="note" type="text" data-id="3-6" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Din me kitne orders - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="3-7" id="c-3-7"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Same day ya advance</span><span class="fd">kaunse cake same day milenge aur kaunse pehle se order karne padenge.</span></span></label>
+<input class="note" type="text" data-id="3-7" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Same day ya advance - note">
+</div>
+</div>
+</section>
+<section data-title="4. Aapki side: orders, stock, report">
+<h2><span>4. Aapki side: orders, stock, report</span><span class="c"></span></h2>
+<div class="rows">
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-1" id="c-4-1"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Owner dashboard</span><span class="fd">aaj ke orders, kitne pending, kitne ready, aaj ki sale, sab ek screen pe.</span></span></label>
+<input class="note" type="text" data-id="4-1" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Owner dashboard - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-2" id="c-4-2"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Order list</span><span class="fd">ek click me order accept karein, ready mark karein ya reject karein.</span></span></label>
+<input class="note" type="text" data-id="4-2" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Order list - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-3" id="c-4-3"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Kitchen slip</span><span class="fd">order aate hi print ya screen pe slip, taaki galti na ho.</span></span></label>
+<input class="note" type="text" data-id="4-3" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Kitchen slip - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-4" id="c-4-4"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Item stock</span><span class="fd">kaunsa cake available hai aur kaunsa nahi, ek click me sold out.</span></span></label>
+<input class="note" type="text" data-id="4-4" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Item stock - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-5" id="c-4-5"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Advance order calendar</span><span class="fd">kis din kitne custom cake chahiye, pehle se dikh jaye.</span><span class="fn">(bade dinon pe kaam aata hai)</span></span></label>
+<input class="note" type="text" data-id="4-5" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Advance order calendar - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-6" id="c-4-6"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Daily sale report</span><span class="fd">roz kitna bika aur kaunsa cake sabse zyada chala.</span></span></label>
+<input class="note" type="text" data-id="4-6" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Daily sale report - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-7" id="c-4-7"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Monthly report</span><span class="fd">mahine ki sale, top items aur profit ka andaza.</span></span></label>
+<input class="note" type="text" data-id="4-7" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Monthly report - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-8" id="c-4-8"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Customer list</span><span class="fd">naam, phone, kya order kiya, kitna kharch kiya.</span></span></label>
+<input class="note" type="text" data-id="4-8" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Customer list - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-9" id="c-4-9"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Staff login</span><span class="fd">staff ko sirf orders dikhein, paisa aur report nahi.</span><span class="fn">(chori ka risk kam)</span></span></label>
+<input class="note" type="text" data-id="4-9" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Staff login - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="4-10" id="c-4-10"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Menu update</span><span class="fd">photo aur price aap khud app se badal sakein, kisi developer ki zarurat na pade.</span><span class="fn">(ye zaroori hai)</span></span></label>
+<input class="note" type="text" data-id="4-10" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Menu update - note">
+</div>
+</div>
+</section>
+<section data-title="5. Marketing aur repeat customer">
+<h2><span>5. Marketing aur repeat customer</span><span class="c"></span></h2>
+<div class="rows">
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-1" id="c-5-1"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Offers aur coupon code</span><span class="fd">jaise FIRST10, pehle order pe 10% off.</span></span></label>
+<input class="note" type="text" data-id="5-1" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Offers aur coupon code - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-2" id="c-5-2"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Festival campaign</span><span class="fd">Diwali, Christmas, Valentine pe app se sabko message aur offer.</span></span></label>
+<input class="note" type="text" data-id="5-2" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Festival campaign - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-3" id="c-5-3"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Birthday reminder</span><span class="fd">customer ke birthday se 3 din pehle message aur offer.</span><span class="fn">(repeat order ke liye sabse accha)</span></span></label>
+<input class="note" type="text" data-id="5-3" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Birthday reminder - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-4" id="c-5-4"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">WhatsApp order notification</span><span class="fd">naya order aaya to aapke phone pe WhatsApp message.</span></span></label>
+<input class="note" type="text" data-id="5-4" autocomplete="off" placeholder="Note likhein (optional)" aria-label="WhatsApp order notification - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-5" id="c-5-5"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Review aur rating</span><span class="fd">order ke baad customer rating de, achhi reviews app pe dikhein.</span></span></label>
+<input class="note" type="text" data-id="5-5" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Review aur rating - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-6" id="c-5-6"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Referral</span><span class="fd">customer dost ko bheje, dono ko discount mile.</span></span></label>
+<input class="note" type="text" data-id="5-6" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Referral - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-7" id="c-5-7"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Loyalty points</span><span class="fd">har order pe points, agle order me use.</span></span></label>
+<input class="note" type="text" data-id="5-7" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Loyalty points - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-8" id="c-5-8"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Instagram aur Facebook link</span><span class="fd">app se seedha aapke page pe.</span></span></label>
+<input class="note" type="text" data-id="5-8" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Instagram aur Facebook link - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="5-9" id="c-5-9"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Aaj ka fresh</span><span class="fd">roz ka special cake sabse upar dikhe.</span></span></label>
+<input class="note" type="text" data-id="5-9" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Aaj ka fresh - note">
+</div>
+</div>
+</section>
+<section data-title="6. Website">
+<h2><span>6. Website</span><span class="c"></span></h2>
+<div class="rows">
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-1" id="c-6-1"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Website ka kaam</span><span class="fd">Google pe bakery dhoondhne wale ko aapki site mile.</span><span class="fn">(app se alag kaam karti hai)</span></span></label>
+<input class="note" type="text" data-id="6-1" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Website ka kaam - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-2" id="c-6-2"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Website pe bhi order</span><span class="fd">site se bhi order ho, bilkul app jaisa.</span></span></label>
+<input class="note" type="text" data-id="6-2" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Website pe bhi order - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-3" id="c-6-3"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Ek hi menu</span><span class="fd">website aur app me same menu, same price, ek jagah se update.</span></span></label>
+<input class="note" type="text" data-id="6-3" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Ek hi menu - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-4" id="c-6-4"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">WhatsApp button</span><span class="fd">site pe WhatsApp pe order karne ka button.</span><span class="fn">(jinhe app download nahi karni)</span></span></label>
+<input class="note" type="text" data-id="6-4" autocomplete="off" placeholder="Note likhein (optional)" aria-label="WhatsApp button - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-5" id="c-6-5"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Website se app</span><span class="fd">site pe app download karne ka link.</span></span></label>
+<input class="note" type="text" data-id="6-5" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Website se app - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-6" id="c-6-6"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Photo gallery</span><span class="fd">dukaan aur cakes ki photos, customer ka bharosa badhta hai.</span></span></label>
+<input class="note" type="text" data-id="6-6" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Photo gallery - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-7" id="c-6-7"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Google reviews</span><span class="fd">site pe hi aapki reviews dikhein.</span></span></label>
+<input class="note" type="text" data-id="6-7" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Google reviews - note">
+</div>
+<div class="row">
+<label class="head"><input type="checkbox" data-id="6-8" id="c-6-8"><span class="box" aria-hidden="true"></span><span class="txt"><span class="ft">Domain name</span><span class="fd">jaise aapkibakery.com.</span><span class="fn">(saal ka kuch sau rupaye ka kharcha)</span></span></label>
+<input class="note" type="text" data-id="6-8" autocomplete="off" placeholder="Note likhein (optional)" aria-label="Domain name - note">
+</div>
+</div>
+</section>
+<section data-title="7. Baad me decide karne wali cheezein">
+<h2><span>7. Baad me decide karne wali cheezein</span></h2>
+<ul class="notes">
+<li>Ye abhi decide karne ki zarurat nahi. Shuru hone ke baad saath me baith kar tay kar lenge.</li>
+<li>App Play Store pe daalni hai ya sirf website se kaam chalega?<span class="nn">(Play Store ka ek baar ka charge, iPhone wale ka saalana)</span></li>
+<li>Payment kaun si company se hoga, aur uska charge kaun dega?</li>
+<li>Delivery charge kitna aur kitne amount se upar free?</li>
+<li>Menu aur photos kaun update karega, aap ya hum?</li>
+<li>Order aane pe aap kitne time me reply karenge, 15 minute ya 1 ghanta?</li>
+<li>Cake cancel hone pe paisa wapas karne ka rule kya rahega?</li>
+<li>Budget aur timeline kitna rakhein?</li>
+</ul>
+</section>
+
+  <div class="summary">
+    <h2><span>Aapki chuni hui list</span><span class="sum-count" id="sumCount"></span></h2>
+    <div id="summaryBody"></div>
+    <button class="copy" id="copyBtn" type="button">Copy karein</button>
+    <p class="hint">Copy karke WhatsApp pe paste karke bhej dein.</p>
+    <p class="status" id="status"></p>
+    <textarea class="sr" id="ta" aria-hidden="true" tabindex="-1"></textarea>
+  </div>
+
+  <footer>
+    <span>Kuch missing lage to WhatsApp pe likh dein.</span>
+    <button type="button" id="resetBtn">Sab tick hataayein</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var API = "https://api.restful-api.dev/objects/ff808181a2289a8e01a2c21e431e026c";
+  var KEY = "bakery-features-v1";
+  var boxes = [].slice.call(document.querySelectorAll("input[type=checkbox][data-id]"));
+  var notes = [].slice.call(document.querySelectorAll("input.note[data-id]"));
+  var sections = [].slice.call(document.querySelectorAll("section[data-title]"));
+  var TOTAL = boxes.length;
+  var totalEl = document.getElementById("total");
+  var fillEl = document.getElementById("fill");
+  var sumEl = document.getElementById("summaryBody");
+  var sumCount = document.getElementById("sumCount");
+  var statusEl = document.getElementById("status");
+  var copyBtn = document.getElementById("copyBtn");
+  var ta = document.getElementById("ta");
+  var state = { items: {} };
+
+  function say(msg){ statusEl.textContent = msg || ""; }
+  function item(id){ return state.items[id] || null; }
+  function isOn(id){ var it = item(id); return !!(it && it.c); }
+  function noteOf(id){ var it = item(id); return (it && it.n) ? it.n : ""; }
+
+  function setItem(id, patch){
+    var cur = state.items[id] || { t: 0, c: false, n: "" };
+    state.items[id] = {
+      t: Date.now(),
+      c: (patch.c === undefined ? cur.c : !!patch.c),
+      n: (patch.n === undefined ? (cur.n || "") : String(patch.n))
+    };
+    writeLocal();
+  }
+
+  function writeLocal(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function readLocal(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && o.items && typeof o.items === "object") ? o : null;
+    } catch(e){ return null; }
+  }
+
+  function getRemote(){
+    return fetch(API + "?t=" + Date.now(), { cache: "no-store", headers: { "Accept": "application/json" } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(o){ return (o && o.data && o.data.items) ? o.data : null; })
+      .catch(function(){ return null; });
+  }
+
+  function putRemote(){
+    var body = JSON.stringify({ name: "bakery-features", data: { v: 1, items: state.items, ts: new Date().toISOString() } });
+    return fetch(API, { method: "PUT", headers: { "Content-Type": "application/json" }, body: body })
+      .then(function(r){ return !!r.ok; })
+      .catch(function(){ return false; });
+  }
+
+  function merge(remote){
+    if (!remote || !remote.items) return false;
+    var changed = false;
+    Object.keys(remote.items).forEach(function(id){
+      var r = remote.items[id] || {};
+      var l = state.items[id];
+      if (!l || (r.t || 0) > (l.t || 0)) {
+        state.items[id] = { t: r.t || 0, c: !!r.c, n: String(r.n || "") };
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
+  function localNewer(remote){
+    if (!remote || !remote.items) return Object.keys(state.items).length > 0;
+    return Object.keys(state.items).some(function(id){
+      var r = remote.items[id];
+      return !r || (state.items[id].t || 0) > (r.t || 0);
+    });
+  }
+
+  function inSection(sec){ return [].slice.call(sec.querySelectorAll("input[type=checkbox][data-id]")); }
+  function titleOf(box){ var t = box.parentNode.querySelector(".ft"); return t ? t.textContent : ""; }
+
+  function render(){
+    var n = 0;
+    sections.forEach(function(sec){
+      var ins = inSection(sec);
+      var k = 0;
+      ins.forEach(function(b){ if (isOn(b.getAttribute("data-id"))) k++; });
+      var c = sec.querySelector(".c");
+      if (c) c.innerHTML = "<b>" + k + "</b> / " + ins.length;
+      n += k;
+    });
+    boxes.forEach(function(b){ b.checked = isOn(b.getAttribute("data-id")); });
+    notes.forEach(function(inp){
+      var v = noteOf(inp.getAttribute("data-id"));
+      if (document.activeElement !== inp && inp.value !== v) inp.value = v;
+      inp.classList.toggle("has", !!v);
+    });
+
+    totalEl.innerHTML = "<b>" + n + "</b> <span>/ " + TOTAL + "</span>";
+    totalEl.style.color = n ? "" : "var(--muted)";
+    fillEl.style.width = (TOTAL ? (n / TOTAL * 100) : 0) + "%";
+    sumCount.textContent = n ? n + " chune gaye" : "";
+
+    var html = "";
+    sections.forEach(function(sec){
+      var sel = inSection(sec).filter(function(b){ return isOn(b.getAttribute("data-id")); });
+      if (!sel.length) return;
+      html += '<div class="sum-group"><h3>' + sec.getAttribute("data-title") + "</h3><ul>";
+      sel.forEach(function(b){
+        var id = b.getAttribute("data-id");
+        var nt = noteOf(id);
+        html += "<li>" + titleOf(b) + (nt ? '<span class="sn">' + nt.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</span>" : "") + "</li>";
+      });
+      html += "</ul></div>";
+    });
+    sumEl.innerHTML = html || '<p class="sum-empty">Abhi kuch tick nahi kiya. Upar se jo chahiye wo chun lein.</p>';
+    copyBtn.disabled = n === 0;
+  }
+
+  function copyText(){
+    var body = [];
+    var n = 0;
+    sections.forEach(function(sec){
+      var sel = inSection(sec).filter(function(b){ return isOn(b.getAttribute("data-id")); });
+      if (!sel.length) return;
+      body.push(sec.getAttribute("data-title"));
+      sel.forEach(function(b){
+        var id = b.getAttribute("data-id");
+        var nt = noteOf(id);
+        body.push("- " + titleOf(b) + (nt ? " (note: " + nt + ")" : ""));
+        n++;
+      });
+      body.push("");
+    });
+    if (!n) return "Bakery App - Features List\n\nAbhi koi feature tick nahi kiya.\n";
+    var lines = ["Bakery App - Features List", "Chune gaye features: " + n, ""].concat(body);
+
+    var extra = [];
+    sections.forEach(function(sec){
+      inSection(sec).forEach(function(b){
+        var id = b.getAttribute("data-id");
+        var nt = noteOf(id);
+        if (nt && !isOn(id)) extra.push("- " + titleOf(b) + ": " + nt);
+      });
+    });
+    if (extra.length) {
+      lines.push("Notes (jo tick nahi kiye):");
+      extra.forEach(function(l){ lines.push(l); });
+      lines.push("");
+    }
+    return lines.join("\n").replace(/\n+$/, "") + "\n";
+  }
+
+  function flash(){
+    copyBtn.textContent = "Copy ho gaya";
+    setTimeout(function(){ copyBtn.textContent = "Copy karein"; }, 1900);
+  }
+
+  function doCopy(){
+    var text = copyText();
+    function fallback(){
+      ta.value = text;
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      if (ok) { flash(); say(""); } else { say("Copy nahi hua. Text select karke copy karein."); }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ flash(); say(""); }, fallback);
+    } else { fallback(); }
+  }
+
+  var pushT = null, busy = false;
+  function push(){
+    clearTimeout(pushT);
+    pushT = setTimeout(function(){
+      if (busy) { push(); return; }
+      busy = true;
+      getRemote().then(function(remote){
+        var changed = merge(remote);
+        if (changed) { writeLocal(); render(); }
+        return putRemote();
+      }).then(function(ok){
+        if (ok) { say("Save ho gaya"); setTimeout(function(){ if (statusEl.textContent === "Save ho gaya") say(""); }, 1600); }
+        else { say("Save nahi hua. Internet check karein - list is phone me safe hai."); }
+      }).catch(function(){
+        say("Save nahi hua. Internet check karein - list is phone me safe hai.");
+      }).then(function(){ busy = false; });
+    }, 500);
+  }
+
+  function poll(){
+    if (document.hidden) return;
+    getRemote().then(function(remote){
+      if (merge(remote)) { writeLocal(); render(); }
+      if (localNewer(remote)) { putRemote(); }
+    });
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){
+      setItem(b.getAttribute("data-id"), { c: b.checked });
+      render(); push();
+    });
+  });
+
+  notes.forEach(function(inp){
+    var id = inp.getAttribute("data-id");
+    var t = null;
+    inp.addEventListener("input", function(){
+      clearTimeout(t);
+      t = setTimeout(function(){ setItem(id, { n: inp.value }); inp.classList.toggle("has", !!inp.value); render(); push(); }, 700);
+    });
+    inp.addEventListener("blur", function(){
+      clearTimeout(t);
+      setItem(id, { n: inp.value });
+      inp.classList.toggle("has", !!inp.value);
+      render(); push();
+    });
+  });
+
+  copyBtn.addEventListener("click", doCopy);
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if (!confirm("Sab tick hata dein? Notes rahenge.")) return;
+    var now = Date.now();
+    Object.keys(state.items).forEach(function(id){ state.items[id] = { t: now, c: false, n: state.items[id].n || "" }; });
+    writeLocal(); render(); push();
+  });
+
+  var local = readLocal();
+  if (local) state = local;
+  render();
+
+  getRemote().then(function(remote){
+    var changed = merge(remote);
+    if (changed) { writeLocal(); render(); }
+    if (localNewer(remote)) putRemote();
+  });
+
+  setInterval(poll, 15000);
+  window.addEventListener("focus", poll);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) poll(); });
+})();
+</script>
+</body>
+</html>
